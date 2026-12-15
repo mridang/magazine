@@ -38,7 +38,7 @@ class Mage_Archive_Tar extends Mage_Archive_Abstract implements Mage_Archive_Int
      *
      * @const int
      */
-    const TAR_BLOCK_SIZE = 512;
+    const TAR_BLOCK_SIZE = 1024;
 
     /**
      * Keep file or directory for packing.

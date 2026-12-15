@@ -88,7 +88,7 @@ class Mage_Connect_Validator
     /**
      * Validate max len of string
      * @param string $str
-     * @param int $maxLen
+     * @param string $maxLen
      * @return bool
      */
     public function validateMaxLen($str, $maxLen)
@@ -264,7 +264,7 @@ class Mage_Connect_Validator
     /**
      * Validate URL
      * @param string $str
-     * @return bool
+     * @return string
      */
     public function validateUrl($str)
     {

@@ -38,9 +38,10 @@ interface Mage_Archive_Interface
      *
      * @param string $source
      * @param string $destination
+     * @param bool $skipRoot
      * @return string
      */
-    public function pack($source, $destination);
+    public function pack($source, $destination, $skipRoot);
 
     /**
      * Unpack file or directory.

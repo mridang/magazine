@@ -93,26 +93,12 @@ class Mage_Connect_Package_Target
     }
 
     /**
-     * Retrieve tragets with label for select options.
-     *
-     * @return array
-     */
-    public function getLabelTargets()
-    {
-        $targets = array();
-        foreach ($this->_getTargetMap() as $_target) {
-            $targets[$_target['name']] = $_target['label'];
-        }
-        return $targets;
-    }
-
-    /**
      * Get uri by target's name.
      *
      * @param string $name
      * @return string
      */
-    public function getTargetUri($name)
+    public function getUriByName($name)
     {
         foreach ($this->getTargets() as $_name=>$_uri) {
             if ($name == $_name) {

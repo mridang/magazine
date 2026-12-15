@@ -31,14 +31,14 @@ class Magazine
      * @param string $path the absolute path to the package.json file
      * @param string $version the version of the package, e.g. 2.9.1
      * @param OutputInterface $output The output interface for logging messages
-     * @param string $packageName optional name of the package
+     * @param string $package_name name of the package
      * @throws \Exception When the package.json file was not found or malformed
      */
     public function __construct(
         $path,
         $version,
         OutputInterface $output,
-        $package_name = null
+        $package_name
     ) {
 
         $this->output = $output;
@@ -54,7 +54,12 @@ class Magazine
         }
     }
 
-    public function package() {
+    /**
+     * Builds the package.
+     *
+     * @param bool $dryRun when true nothing is written
+     */
+    public function package($dryRun) {
         $this->debug("Using %s as the temporary directory", $this->temp_dir);
 
         $package = new \Mage_Connect_Package();

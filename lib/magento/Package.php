@@ -731,7 +731,7 @@ END;
     /**
      * Getter
      *
-     * @return string
+     * @return int
      */
     public function getName()
     {
@@ -1286,17 +1286,6 @@ END;
     public function getRelaseDirFilename()
     {
         return $this->getName() . DS . $this->getVersion() . DS . $this->getReleaseFilename();
-    }
-
-    /**
-     * Clear dependencies
-     *
-     * @return Mage_Connect_Package
-     */
-    public function clearDependencies()
-    {
-        $this->_packageXml->dependencies = null;
-        return $this;
     }
 
     /**
