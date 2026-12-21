@@ -2,37 +2,6 @@
 
 namespace Magazine\Spike;
 
-/** A class that is removed. */
-class RemovedClass
-{
-    /** @var int The identifier. */
-    public int $id = 0;
-}
-
-/** An interface that is removed. */
-interface RemovedInterface
-{
-    /**
-     * Does something.
-     *
-     * @return void
-     */
-    public function go(): void;
-}
-
-/** A trait that is removed. */
-trait RemovedTrait
-{
-    /**
-     * Does something.
-     *
-     * @return void
-     */
-    public function go(): void
-    {
-    }
-}
-
 /** A class made abstract. */
 class WasConcrete
 {
@@ -122,17 +91,6 @@ trait TraitA
     {
     }
 
-    /** @var int A trait property that is removed. */
-    public int $removedTraitProp = 0;
-
-    /**
-     * A trait method that is removed.
-     *
-     * @return void
-     */
-    public function removedTraitMethod(): void
-    {
-    }
 }
 
 /** A class that stops using a trait. */
@@ -155,16 +113,6 @@ interface ExtendsDropped extends IfaceA
 /** An interface whose method is removed and constant is removed. */
 interface ShrinkingInterface
 {
-    /** An interface constant that is removed. */
-    public const REMOVED_IFACE_CONST = 1;
-
-    /**
-     * Is removed.
-     *
-     * @return void
-     */
-    public function removedMethod(): void;
-
     /**
      * Stays.
      *
@@ -187,13 +135,6 @@ interface GrowingInterface
 /** An abstract class that loses and gains abstract methods. */
 abstract class AbstractShape
 {
-    /**
-     * Is removed.
-     *
-     * @return void
-     */
-    abstract public function removedAbstract(): void;
-
     /**
      * Stays.
      *
@@ -226,14 +167,6 @@ class BecomesInternal
 /** A class that has a constructor that is removed. */
 class WithConstructor
 {
-    /**
-     * Builds it.
-     *
-     * @param int $a The value.
-     */
-    public function __construct(int $a)
-    {
-    }
 }
 
 /** A class that gets deprecated. */
