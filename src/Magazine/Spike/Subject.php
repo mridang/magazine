@@ -11,7 +11,7 @@ class Subject
     public const REMOVED_CLASS_CONST = 1;
 
     /** A constant whose value changes. */
-    public const CHANGED_CLASS_CONST = 80;
+    public const CHANGED_CLASS_CONST = 120;
 
     /** A constant that becomes private. */
     public const HIDDEN_CLASS_CONST = 2;
@@ -25,8 +25,8 @@ class Subject
     /** A static property that is removed. */
     public static $removedStaticProp;
 
-    /** @var int A property whose type changes. */
-    public int $retypedProp = 0;
+    /** @var string A property whose type changes. */
+    public string $retypedProp = "";
 
     /** @var int A property that becomes protected. */
     public int $hiddenProp = 0;
@@ -35,7 +35,7 @@ class Subject
     public int $privatizedProp = 0;
 
     /** @var int A property whose default changes. */
-    public int $defaultProp = 1;
+    public int $defaultProp = 2;
 
     /** @var int A property that becomes readonly. */
     public int $readonlyProp = 0;
