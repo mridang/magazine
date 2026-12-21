@@ -29,11 +29,11 @@ function oldFnName()
 /**
  * Parameter type changes.
  *
- * @param int $a The value.
+ * @param string $a The value.
  *
  * @return int
  */
-function retypedParamFn(int $a): int
+function retypedParamFn(string $a): int
 {
     return $a;
 }
@@ -45,7 +45,7 @@ function retypedParamFn(int $a): int
  *
  * @return int
  */
-function addedParamFn(int $a): int
+function addedParamFn(int $a, int $extra): int
 {
     return $a;
 }
@@ -58,7 +58,7 @@ function addedParamFn(int $a): int
  *
  * @return int
  */
-function removedParamFn(int $a, int $b): int
+function removedParamFn(int $a): int
 {
     return $a + $b;
 }
@@ -71,7 +71,7 @@ function removedParamFn(int $a, int $b): int
  *
  * @return void
  */
-function reorderedParamFn(int $a, string $b): void
+function reorderedParamFn(string $b, int $a): void
 {
 }
 
@@ -82,7 +82,7 @@ function reorderedParamFn(int $a, string $b): void
  *
  * @return void
  */
-function renamedParamFn(int $count): void
+function renamedParamFn(int $total): void
 {
 }
 
@@ -94,7 +94,7 @@ function renamedParamFn(int $count): void
  *
  * @return int
  */
-function optionalToRequiredFn(int $a, int $b = 1): int
+function optionalToRequiredFn(int $a, int $b): int
 {
     return $a + $b;
 }
@@ -106,7 +106,7 @@ function optionalToRequiredFn(int $a, int $b = 1): int
  *
  * @return int
  */
-function defaultChangedFn(int $a = 1): int
+function defaultChangedFn(int $a = 2): int
 {
     return $a;
 }
@@ -118,7 +118,7 @@ function defaultChangedFn(int $a = 1): int
  *
  * @return int
  */
-function variadicRemovedFn(int ...$nums): int
+function variadicRemovedFn(array $nums): int
 {
     return count($nums);
 }
@@ -130,16 +130,16 @@ function variadicRemovedFn(int ...$nums): int
  *
  * @return void
  */
-function byRefRemovedFn(array &$arr): void
+function byRefRemovedFn(array $arr): void
 {
 }
 
 /**
  * The return type changes.
  *
- * @return int
+ * @return string
  */
-function retypedReturnFn(): int
+function retypedReturnFn(): string
 {
     return 1;
 }
@@ -147,9 +147,9 @@ function retypedReturnFn(): int
 /**
  * The return type becomes nullable.
  *
- * @return int
+ * @return int|null
  */
-function nullableReturnFn(): int
+function nullableReturnFn(): ?int
 {
     return 1;
 }
@@ -157,22 +157,22 @@ function nullableReturnFn(): int
 /**
  * A nullable parameter becomes non-nullable.
  *
- * @param int|null $a The value.
+ * @param int $a The value.
  *
  * @return void
  */
-function nullableParamNarrowFn(?int $a): void
+function nullableParamNarrowFn(int $a): void
 {
 }
 
 /**
  * A union parameter is narrowed.
  *
- * @param int|string $a The value.
+ * @param int $a The value.
  *
  * @return void
  */
-function unionNarrowFn(int|string $a): void
+function unionNarrowFn(int $a): void
 {
 }
 
@@ -181,7 +181,7 @@ function unionNarrowFn(int|string $a): void
  *
  * @return void
  *
- * @throws \RuntimeException When it fails.
+ * @throws \LogicException When it fails.
  */
 function throwsChangedFn(): void
 {
@@ -191,6 +191,8 @@ function throwsChangedFn(): void
  * Gains a throws tag.
  *
  * @return void
+ *
+ * @throws \RuntimeException When it fails.
  */
 function throwsAddedFn(): void
 {
