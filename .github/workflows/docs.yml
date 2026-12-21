@@ -2,7 +2,7 @@ name: Generate Docs
 
 on:
   push:
-    branches: [master, spike/base-api]
+    branches: [master, spike/base-api, spike/base-extra]
   pull_request:
 
 permissions:
