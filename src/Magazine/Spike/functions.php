@@ -22,7 +22,7 @@ function removedFn()
  *
  * @return void
  */
-function oldFnName()
+function newFnName()
 {
 }
 
