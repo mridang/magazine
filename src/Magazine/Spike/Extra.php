@@ -6,27 +6,27 @@ namespace Magazine\Spike;
 interface Contract
 {
     /** A constant whose value changes. */
-    public const LEVEL = 1;
+    public const LEVEL = 2;
 
     /**
      * A method whose parameter type changes.
      *
-     * @param int $n The value.
+     * @param string $n The value.
      *
      * @return void
      */
-    public function accept(int $n): void;
+    public function accept(string $n): void;
 
     /**
      * A method whose return type changes.
      *
-     * @return int
+     * @return string
      */
-    public function produce(): int;
+    public function produce(): string;
 }
 
 /** A class implementing an interface that it will stop implementing via an enum. */
-enum Flag: string implements Contract
+enum Flag: string
 {
     /** On. */
     case On = 'on';
@@ -46,21 +46,21 @@ enum Flag: string implements Contract
 /** A class whose members change in rarely tested ways. */
 class Extra
 {
-    /** @var int[] An array property that becomes a string. */
-    public array $items = [];
+    /** @var string An array property that becomes a string. */
+    public string $items = "";
 
-    /** @var int A static property whose type changes. */
-    public static int $counter = 0;
+    /** @var string A static property whose type changes. */
+    public static string $counter = "";
 
     /** A constant that is a string and becomes an int. */
-    public const LABEL = 'a';
+    public const LABEL = 1;
 
     /**
      * Returns self.
      *
-     * @return static
+     * @return self
      */
-    public function fluent(): static
+    public function fluent(): self
     {
         return $this;
     }
@@ -72,7 +72,7 @@ class Extra
      *
      * @return void
      */
-    public function nullableDefault(string $name = null): void
+    public function nullableDefault(string $name): void
     {
     }
 
@@ -83,7 +83,7 @@ class Extra
      *
      * @return void
      */
-    public function arrayDefault(array $opts = []): void
+    public function arrayDefault(array $opts = [1]): void
     {
     }
 
@@ -94,16 +94,16 @@ class Extra
      *
      * @return void
      */
-    public function gainsVariadic(string $a): void
+    public function gainsVariadic(string $a, string ...$more): void
     {
     }
 
     /**
      * Never returns.
      *
-     * @return never
+     * @return void
      */
-    public function neverReturns(): never
+    public function neverReturns(): void
     {
         throw new \LogicException();
     }
@@ -111,18 +111,18 @@ class Extra
     /**
      * Returns void today.
      *
-     * @return void
+     * @return int
      */
-    public function voidReturn(): void
+    public function voidReturn(): int
     {
     }
 
     /**
      * Returns an iterable.
      *
-     * @return iterable<int>
+     * @return array<int>
      */
-    public function iterates(): iterable
+    public function iterates(): array
     {
         return [];
     }
@@ -130,7 +130,7 @@ class Extra
     /**
      * Docblock type only changes.
      *
-     * @param int $a The value.
+     * @param string $a The value.
      *
      * @return int
      */
