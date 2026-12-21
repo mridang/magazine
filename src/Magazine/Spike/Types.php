@@ -2,37 +2,6 @@
 
 namespace Magazine\Spike;
 
-/** A class that is removed. */
-class RemovedClass
-{
-    /** @var int The identifier. */
-    public int $id = 0;
-}
-
-/** An interface that is removed. */
-interface RemovedInterface
-{
-    /**
-     * Does something.
-     *
-     * @return void
-     */
-    public function go(): void;
-}
-
-/** A trait that is removed. */
-trait RemovedTrait
-{
-    /**
-     * Does something.
-     *
-     * @return void
-     */
-    public function go(): void
-    {
-    }
-}
-
 /** A class made abstract. */
 class WasConcrete
 {
@@ -276,5 +245,10 @@ final class WasFinal
 
 /** An abstract class that becomes concrete. */
 abstract class WasAbstract
+{
+}
+
+/** A new class. */
+class NewlyAddedClass
 {
 }

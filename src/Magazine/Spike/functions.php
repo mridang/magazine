@@ -6,7 +6,7 @@ namespace Magazine\Spike;
 const REMOVED_CONST = 1;
 
 /** A constant whose value changes. */
-const CHANGED_CONST = 80;
+const CHANGED_CONST = 120;
 
 /**
  * A function that is removed.
@@ -29,11 +29,11 @@ function oldFnName()
 /**
  * Parameter type changes.
  *
- * @param int $a The value.
+ * @param string $a The value.
  *
  * @return int
  */
-function retypedParamFn(int $a): int
+function retypedParamFn(string $a): int
 {
     return $a;
 }
@@ -45,7 +45,7 @@ function retypedParamFn(int $a): int
  *
  * @return int
  */
-function addedParamFn(int $a): int
+function addedParamFn(int $a, int $extra): int
 {
     return $a;
 }
@@ -58,7 +58,7 @@ function addedParamFn(int $a): int
  *
  * @return int
  */
-function removedParamFn(int $a, int $b): int
+function removedParamFn(int $a): int
 {
     return $a + $b;
 }
@@ -212,7 +212,7 @@ function docOnlyFn(): void
  *
  * @return int
  */
-function addedOptionalFn(int $a): int
+function addedOptionalFn(int $a, int $b = 0): int
 {
     return $a;
 }
@@ -225,7 +225,7 @@ function addedOptionalFn(int $a): int
  *
  * @return int
  */
-function requiredToOptionalFn(int $a, int $b): int
+function requiredToOptionalFn(int $a, int $b = 0): int
 {
     return $a + $b;
 }
@@ -233,11 +233,11 @@ function requiredToOptionalFn(int $a, int $b): int
 /**
  * A parameter type is widened.
  *
- * @param int $a The value.
+ * @param int|string $a The value.
  *
  * @return void
  */
-function widenedParamFn(int $a): void
+function widenedParamFn(int|string $a): void
 {
 }
 
@@ -268,5 +268,14 @@ function narrowedReturnFn(): ?int
  * @return void
  */
 function deprecatedFn(): void
+{
+}
+
+/**
+ * A new function.
+ *
+ * @return void
+ */
+function newlyAddedFn(): void
 {
 }
