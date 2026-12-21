@@ -2,7 +2,7 @@ name: Generate Docs
 
 on:
   push:
-    branches: [master]
+    branches: [master, spike/base-api]
   pull_request:
 
 permissions:
@@ -23,7 +23,9 @@ jobs:
           tools: composer:v2
 
       - name: Install the docs tool
-        run: composer require --dev --ignore-platform-reqs --no-interaction --no-progress --no-plugins phpdocumentor/shim:^3.10
+        run: |
+          composer config allow-plugins.phpdocumentor/shim true
+          composer require --dev --ignore-platform-reqs --no-interaction --no-progress phpdocumentor/shim:^3.10
 
       - name: Generate Docs
         run: vendor/bin/phpdoc run --directory=src/Magazine/Spike --target=build/docs --cache-folder=build/phpdoc-cache --no-interaction
