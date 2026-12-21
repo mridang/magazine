@@ -146,7 +146,7 @@ class Extra
      *
      * @return mixed
      */
-    public function nativeTypeOnly(int $a)
+    public function nativeTypeOnly(string $a)
     {
         return $a;
     }
@@ -156,7 +156,7 @@ class Extra
      *
      * @return self
      */
-    public static function make(): self
+    public function make(): self
     {
         return new self();
     }
@@ -168,7 +168,7 @@ class Extra
      *
      * @return void
      */
-    public function intersect(\Countable&\Traversable $a): void
+    public function intersect(\Countable $a): void
     {
     }
 }
@@ -183,7 +183,7 @@ interface Visitor
      *
      * @return void
      */
-    public function visit(string $node): void;
+    public function visit(string $node, int $depth): void;
 }
 
 /** A trait with an abstract method that is added. */
@@ -193,6 +193,9 @@ trait Sortable
     public function sort(): void
     {
     }
+
+    /** @return void */
+    abstract public function key(): void;
 }
 
 /** A class using a trait. */
@@ -204,10 +207,14 @@ class UsesSortable
 /** A final class that gains a method (not breaking). */
 final class Sealed
 {
+    /** @return void */
+    public function more(): void
+    {
+    }
 }
 
 /** A readonly class that stops being readonly. */
-readonly class Frozen
+class Frozen
 {
     /**
      * Builds it.
@@ -225,19 +232,24 @@ class LocalParent
 }
 
 /** A child of the local parent. */
-class LocalChild extends LocalParent
+class LocalChild
 {
 }
 
 /** A class with an attribute-like deprecation that is added later. */
 class Plain
 {
+    /** @return void */
+    public function brandNew(): void
+    {
+    }
+
     /**
      * Some method.
      *
      * @return void
      */
-    public function work(): void
+    protected function work(): void
     {
     }
 }
