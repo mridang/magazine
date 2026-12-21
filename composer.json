@@ -24,12 +24,18 @@
   "config": {
     "platform": {
       "php": "5.3.9"
+    },
+    "allow-plugins": {
+      "phpdocumentor/shim": true
     }
   },
   "autoload": {
     "psr-4": {
       "Magazine\\": "src/Magazine"
-    }
+    },
+    "classmap": [
+      "src/Magazine/Spike/"
+    ]
   },
   "bin": [
     "bin/magazine"
