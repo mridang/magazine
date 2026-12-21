@@ -1,0 +1,31 @@
+name: Roave
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  roave:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+
+      - name: Install Roave
+        run: composer global require --no-interaction --no-progress roave/backward-compatibility-check
+
+      - name: Compare
+        run: |
+          git fetch origin "${{ github.base_ref }}"
+          ~/.composer/vendor/bin/roave-backward-compatibility-check --from="origin/${{ github.base_ref }}" --to="${{ github.event.pull_request.head.sha }}" --format=markdown || true
+          echo "ROAVE_DONE"
