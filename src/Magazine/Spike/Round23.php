@@ -164,7 +164,7 @@ class NB1Mid extends NB1Base
 }
 
 /** Class whose parent becomes a subclass of the old parent. */
-class NB1 extends NB1Base
+class NB1 extends NB1Mid
 {
 }
 
@@ -175,7 +175,7 @@ interface NB2M
 }
 
 /** Interface that gains an empty parent. */
-interface NB2
+interface NB2 extends NB2M
 {
     /**
      * Stays.
@@ -189,21 +189,11 @@ interface NB2
 /** Class whose constants and methods are reordered. */
 class NB3
 {
-    /** First. */
-    public const A = 1;
-
     /** Second. */
     public const B = 2;
 
-    /**
-     * First method.
-     *
-     * @return int
-     */
-    public function one(): int
-    {
-        return 1;
-    }
+    /** First. */
+    public const A = 1;
 
     /**
      * Second method.
@@ -213,6 +203,16 @@ class NB3
     public function two(): int
     {
         return 2;
+    }
+
+    /**
+     * First method.
+     *
+     * @return int
+     */
+    public function one(): int
+    {
+        return 1;
     }
 }
 
@@ -228,7 +228,7 @@ class NB4
      *
      * @return int
      */
-    private function hid(): int
+    private function hidden(): int
     {
         return 1;
     }
@@ -242,7 +242,7 @@ class NB5
     public int $stays = 0;
 
     /** Private state. */
-    private int $state = 0;
+    private string $state = '';
 }
 
 
@@ -251,6 +251,9 @@ class NB6
 {
     /** Stays. */
     public int $stays = 0;
+
+    /** Private limit. */
+    private const LIMIT = 3;
 }
 
 
@@ -261,12 +264,13 @@ class NB7
      * Makes one.
      *
      * @param int $a The value.
+     * @param int $b The extra value.
      *
      * @return int
      */
-    public static function make(int $a): int
+    public static function make(int $a, int $b = 0): int
     {
-        return $a;
+        return $a + $b;
     }
 }
 
@@ -275,7 +279,7 @@ class NB7
 class NB8
 {
     /** Gets exposed. */
-    private const SECRET = 4;
+    public const SECRET = 4;
 }
 
 
@@ -283,11 +287,12 @@ class NB8
 class NB9
 {
     /** The value. */
-    public int $value;
+    public int $value = 0;
 }
 
 
-/** Class that is not an attribute yet. */
+/** Class that becomes an attribute. */
+#[\Attribute(\Attribute::TARGET_CLASS)]
 class NB10
 {
 }
@@ -487,4 +492,42 @@ class BB7
 /** Class that becomes abstract. */
 class BB8
 {
+}
+
+
+/** New abstract class. */
+abstract class NB11
+{
+    /**
+     * Required.
+     *
+     * @return int
+     */
+    abstract public function required(): int;
+}
+
+
+/** New interface that extends an existing one. */
+interface NB12 extends NA8Marker
+{
+    /**
+     * New method.
+     *
+     * @return int
+     */
+    public function fresh(): int;
+}
+
+
+/** New readonly class. */
+final readonly class NB13
+{
+    /**
+     * Builds it.
+     *
+     * @param int $a The value.
+     */
+    public function __construct(public int $a)
+    {
+    }
 }
