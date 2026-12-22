@@ -390,9 +390,6 @@ class BA7
 /** Interface that loses a constant. */
 interface BB1
 {
-    /** Goes. */
-    public const GONE = 1;
-
     /** Stays. */
     public const STAYS = 2;
 }
@@ -401,16 +398,6 @@ interface BB1
 /** Trait that loses a method. */
 trait BB2
 {
-    /**
-     * Goes.
-     *
-     * @return int
-     */
-    public function gone(): int
-    {
-        return 1;
-    }
-
     /**
      * Stays.
      *
@@ -429,17 +416,11 @@ interface BB9
     /**
      * Handles it.
      *
-     * @param int $a The value.
+     * @param string $a The value.
      *
      * @return int
      */
-    public function handle(int $a): int;
-}
-
-
-/** Class that moves to another namespace. */
-class BB4
-{
+    public function handle(string $a): int;
 }
 
 
@@ -450,9 +431,8 @@ class BB5
      * Builds it.
      *
      * @param int $a The first value.
-     * @param int $b The second value.
      */
-    public function __construct(int $a, int $b)
+    public function __construct(int $a)
     {
     }
 }
@@ -462,7 +442,7 @@ class BB5
 class BB6
 {
     /** The value. */
-    public int|string $value = 0;
+    public int $value = 0;
 }
 
 
@@ -472,12 +452,12 @@ class BB7
     /**
      * Swaps.
      *
-     * @param int    $a The number.
      * @param string $b The text.
+     * @param int    $a The number.
      *
      * @return string
      */
-    public function swap(int $a, string $b): string
+    public function swap(string $b, int $a): string
     {
         return $b . $a;
     }
@@ -485,6 +465,6 @@ class BB7
 
 
 /** Class that becomes abstract. */
-class BB8
+abstract class BB8
 {
 }
