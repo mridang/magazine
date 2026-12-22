@@ -57,7 +57,7 @@ class Subject
      *
      * @param int $a The value.
      */
-    public function __construct(int $a = 0)
+    public function __construct(int $a)
     {
         $this->mutableProp = $a;
     }
@@ -155,11 +155,11 @@ class Subject
     /**
      * The parameter type changes.
      *
-     * @param int $n The value.
+     * @param string $n The value.
      *
      * @return int
      */
-    public function retypedParam(int $n): int
+    public function retypedParam(string $n): int
     {
         return $n;
     }
@@ -169,7 +169,7 @@ class Subject
      *
      * @return void
      */
-    public function addedParam(): void
+    public function addedParam(int $extra): void
     {
     }
 
@@ -181,7 +181,7 @@ class Subject
      *
      * @return int
      */
-    public function removedParam(int $a, int $b): int
+    public function removedParam(int $a): int
     {
         return $a + $b;
     }
@@ -189,9 +189,9 @@ class Subject
     /**
      * The return type changes.
      *
-     * @return int
+     * @return string
      */
-    public function retypedReturn(): int
+    public function retypedReturn(): string
     {
         return 1;
     }
@@ -203,7 +203,7 @@ class Subject
      *
      * @return void
      */
-    public function renamedParam(int $size): void
+    public function renamedParam(int $length): void
     {
     }
 
@@ -214,7 +214,7 @@ class Subject
      *
      * @return void
      */
-    public function defaultChangedParam(string $mode = 'a'): void
+    public function defaultChangedParam(string $mode = 'b'): void
     {
     }
 
@@ -223,7 +223,7 @@ class Subject
      *
      * @return void
      */
-    public function throwsAdded(): void
+    public function throwsAdded(): void /* t */
     {
     }
 
@@ -234,7 +234,7 @@ class Subject
      *
      * @return void
      */
-    public function byRefAdded(array $arr): void
+    public function byRefAdded(array &$arr): void
     {
     }
 
