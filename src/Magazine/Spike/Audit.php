@@ -373,7 +373,7 @@ enum NbEnumTwo
  *
  * @return int
  */
-function brSwapFn(int $a, int $b): int
+function brSwapFn(int $b, int $a): int
 {
     return $a;
 }
@@ -381,11 +381,11 @@ function brSwapFn(int $a, int $b): int
 /**
  * Parameter loses its nullability.
  *
- * @param int|null $a The value.
+ * @param int $a The value.
  *
  * @return int
  */
-function brNonNullFn(?int $a): int
+function brNonNullFn(int $a): int
 {
     return 1;
 }
@@ -393,11 +393,11 @@ function brNonNullFn(?int $a): int
 /**
  * Parameter union narrowed.
  *
- * @param int|string $a The value.
+ * @param int $a The value.
  *
  * @return int
  */
-function brUnionFn(int|string $a): int
+function brUnionFn(int $a): int
 {
     return 1;
 }
@@ -405,9 +405,9 @@ function brUnionFn(int|string $a): int
 /**
  * Return becomes nullable.
  *
- * @return int
+ * @return int|null
  */
-function brNullableReturnFn(): int
+function brNullableReturnFn(): ?int
 {
     return 1;
 }
@@ -415,9 +415,9 @@ function brNullableReturnFn(): int
 /**
  * Return changes from self-describing array to iterable.
  *
- * @return array
+ * @return iterable
  */
-function brIterableFn(): array
+function brIterableFn(): iterable
 {
     return [];
 }
@@ -429,39 +429,39 @@ function brIterableFn(): array
  *
  * @return void
  */
-function brByRefFn(array $a): void
+function brByRefFn(array &$a): void
 {
 }
 
 /**
  * Parameter renamed (named arguments).
  *
- * @param int $old The value.
+ * @param int $new The value.
  *
  * @return int
  */
-function brRenamedParamFn(int $old): int
+function brRenamedParamFn(int $new): int
 {
-    return $old;
+    return $new;
 }
 
 /**
  * Callable parameter becomes Closure.
  *
- * @param callable $cb The callback.
+ * @param \Closure $cb The callback.
  *
  * @return void
  */
-function brCallableFn(callable $cb): void
+function brCallableFn(\Closure $cb): void
 {
 }
 
 /**
  * Untyped function whose docblock types change.
  *
- * @param int $a The value.
+ * @param string $a The value.
  *
- * @return int
+ * @return string
  */
 function brDocOnlyFn($a)
 {
@@ -469,14 +469,11 @@ function brDocOnlyFn($a)
 }
 
 /** A global constant whose value type changes. */
-const BR_CONST = 'x';
+const BR_CONST = 5;
 
 /** An interface constant that is removed. */
 interface BrContract
 {
-    /** Removed. */
-    public const GONE = 1;
-
     /** Stays. */
     public const STAYS = 2;
 
@@ -484,10 +481,11 @@ interface BrContract
      * Gains a parameter.
      *
      * @param int $a The value.
+     * @param int $b The extra value.
      *
      * @return void
      */
-    public function change(int $a): void;
+    public function change(int $a, int $b): void;
 }
 
 /** An interface that stops extending another. */
@@ -502,7 +500,7 @@ interface BrParentContract
 }
 
 /** The interface whose parent is dropped. */
-interface BrChildContract extends BrParentContract
+interface BrChildContract
 {
     /**
      * Stays.
@@ -515,16 +513,6 @@ interface BrChildContract extends BrParentContract
 /** A trait that loses a static method and gains an abstract one. */
 trait BrTrait
 {
-    /**
-     * Removed.
-     *
-     * @return int
-     */
-    public static function staticGone(): int
-    {
-        return 1;
-    }
-
     /**
      * Stays.
      *
@@ -540,23 +528,23 @@ trait BrTrait
 class BrSubject
 {
     /** A constant that becomes protected. */
-    public const HIDDEN = 1;
+    protected const HIDDEN = 1;
 
     /** @var int A property that becomes static. */
-    public int $toStatic = 0;
+    public static int $toStatic = 0;
 
     /** @var int A property that becomes readonly via promotion. */
-    public int $toReadonly = 0;
+    public readonly int $toReadonly;
 
-    /** @var int[] A property whose type changes to a nullable. */
-    public array $arr = [];
+    /** @var int[]|null A property whose type changes to a nullable. */
+    public ?array $arr = [];
 
     /**
      * A method that becomes static.
      *
      * @return int
      */
-    public function toStaticMethod(): int
+    public static function toStaticMethod(): int
     {
         return 1;
     }
@@ -566,7 +554,7 @@ class BrSubject
      *
      * @return int
      */
-    public static function toInstanceMethod(): int
+    public function toInstanceMethod(): int
     {
         return 1;
     }
@@ -574,9 +562,9 @@ class BrSubject
     /**
      * A method that gains a by-reference return.
      *
-     * @return int
+     * @return int|null
      */
-    public function returnsSelf(): int
+    public function returnsSelf(): ?int
     {
         return 1;
     }
@@ -584,9 +572,9 @@ class BrSubject
     /**
      * Return changes from self to void.
      *
-     * @return static
+     * @return self
      */
-    public function fluent(): static
+    public function fluent(): self
     {
         return $this;
     }
@@ -596,22 +584,9 @@ class BrSubject
      *
      * @return int
      */
-    protected function toPrivate(): int
+    private function toPrivate(): int
     {
         return 1;
-    }
-
-    /**
-     * Magic method that is removed.
-     *
-     * @param string $name Name.
-     * @param array $args Arguments.
-     *
-     * @return mixed
-     */
-    public function __call(string $name, array $args)
-    {
-        return null;
     }
 }
 
@@ -619,22 +594,9 @@ class BrSubject
 enum BrEnum: string
 {
     /** Renamed. */
-    case Old = 'o';
+    case New = 'o';
     /** Stays. */
     case Keep = 'k';
-
-    /** A constant that is removed. */
-    public const DEFAULT = self::Keep;
-
-    /**
-     * A static method that is removed.
-     *
-     * @return self
-     */
-    public static function make(): self
-    {
-        return self::Keep;
-    }
 }
 
 /** An interface that an enum stops implementing. */
@@ -649,7 +611,7 @@ interface BrEnumContract
 }
 
 /** An enum that stops implementing an interface. */
-enum BrEnumImpl: string implements BrEnumContract
+enum BrEnumImpl: string
 {
     /** Only case. */
     case One = '1';
@@ -674,6 +636,13 @@ abstract class BrAbstract
      * @return int
      */
     abstract public function one(): int;
+
+    /**
+     * New.
+     *
+     * @return int
+     */
+    abstract public static function two(): int;
 }
 
 /** A class with a constructor whose promoted property changes. */
@@ -684,7 +653,7 @@ class BrPromoted
      *
      * @param int $id The identifier.
      */
-    public function __construct(public int $id)
+    public function __construct(public readonly int $id)
     {
     }
 }
@@ -696,14 +665,15 @@ class BrCtor
      * A constructor that gains a required parameter.
      *
      * @param int $a The value.
+     * @param int $b The extra value.
      */
-    public function __construct(int $a)
+    public function __construct(int $a, int $b)
     {
     }
 }
 
 /** A class that stops implementing a countable contract. */
-class BrCountable implements \Countable
+class BrCountable
 {
     /**
      * Counts.
@@ -719,21 +689,20 @@ class BrCountable implements \Countable
 /** A class that uses a trait that is dropped. */
 class BrUsesTrait
 {
-    use BrTrait;
 }
 
 /** A class whose static property default changes. */
 class BrDefaults
 {
     /** @var int A static property whose default changes. */
-    public static int $limit = 10;
+    public static int $limit = 20;
 
     /** @var string A property default that changes. */
-    public string $name = 'a';
+    public string $name = 'b';
 }
 
 /** A class that is turned into a trait. */
-class BrKind
+trait BrKind
 {
     /**
      * Stays.
