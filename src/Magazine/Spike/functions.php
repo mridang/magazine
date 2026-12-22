@@ -6,7 +6,7 @@ namespace Magazine\Spike;
 const REMOVED_CONST = 1;
 
 /** A constant whose value changes. */
-const CHANGED_CONST = 80;
+const CHANGED_CONST = 120;
 
 /**
  * A function that is removed.
