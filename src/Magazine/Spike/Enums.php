@@ -19,7 +19,7 @@ enum Suit: string
     /** Is removed. */
     case Spades = 'S';
     /** Its value changes. */
-    case Clubs = 'C';
+    case Clubs = 'K';
 
     /**
      * Is removed.
@@ -43,12 +43,12 @@ enum Suit: string
 }
 
 /** An enum whose backing type changes. */
-enum Level: string
+enum Level: int
 {
     /** Low. */
-    case Low = '1';
+    case Low = 1;
     /** High. */
-    case High = '2';
+    case High = 2;
 }
 
 /** An enum that gains a case. */

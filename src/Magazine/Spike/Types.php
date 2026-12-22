@@ -70,7 +70,7 @@ class BaseB
 }
 
 /** A class whose parent changes. */
-class ChangedParent extends BaseA
+class ChangedParent extends BaseB
 {
 }
 
@@ -97,7 +97,7 @@ interface IfaceB
 }
 
 /** A class that stops implementing an interface. */
-class DropsInterface implements IfaceA, IfaceB
+class DropsInterface implements IfaceA
 {
     /** @return void */
     public function a(): void
@@ -138,11 +138,10 @@ trait TraitA
 /** A class that stops using a trait. */
 class DropsTrait
 {
-    use TraitA;
 }
 
 /** An interface that stops extending another. */
-interface ExtendsDropped extends IfaceA
+interface ExtendsDropped
 {
     /**
      * Own method.
@@ -176,6 +175,9 @@ interface ShrinkingInterface
 /** An interface that gains a required method. */
 interface GrowingInterface
 {
+    /** @return void */
+    public function added(): void;
+
     /**
      * Stays.
      *
@@ -214,11 +216,15 @@ abstract class GrowingAbstract
 }
 
 /** A class that becomes an interface. */
-class KindChanged
+interface KindChanged
 {
 }
 
-/** A class that is marked internal. */
+/**
+ * A class that is marked internal.
+ *
+ * @internal
+ */
 class BecomesInternal
 {
 }
@@ -255,7 +261,7 @@ class Promoted
 }
 
 /** An exception whose parent changes. */
-class SpikeException extends \RuntimeException
+class SpikeException extends \LogicException
 {
 }
 
