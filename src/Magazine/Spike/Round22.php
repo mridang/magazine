@@ -5,9 +5,6 @@ namespace Magazine\Spike\R22;
 /** A constant that stays. */
 const NB22_STAYS = 1;
 
-/** A constant that goes. */
-const BR22_GONE = 2;
-
 /**
  * Gains an optional parameter.
  *
@@ -76,23 +73,14 @@ function nb22Doc(): int
 }
 
 /**
- * Removed function.
- *
- * @return int
- */
-function br22RemovedFn(): int
-{
-    return 1;
-}
-
-/**
  * Gains a required parameter.
  *
  * @param int $a The value.
+ * @param int $b The extra value.
  *
  * @return int
  */
-function br22AddRequired(int $a): int
+function br22AddRequired(int $a, int $b): int
 {
     return $a;
 }
@@ -101,23 +89,22 @@ function br22AddRequired(int $a): int
  * Loses a parameter.
  *
  * @param int $a The value.
- * @param int $b The other value.
  *
  * @return int
  */
-function br22DropParam(int $a, int $b): int
+function br22DropParam(int $a): int
 {
-    return $a + $b;
+    return $a;
 }
 
 /**
  * A parameter type is narrowed.
  *
- * @param int|string $a The value.
+ * @param int $a The value.
  *
  * @return int
  */
-function br22NarrowParam(int|string $a): int
+function br22NarrowParam(int $a): int
 {
     return 1;
 }
@@ -125,9 +112,9 @@ function br22NarrowParam(int|string $a): int
 /**
  * A return type is widened.
  *
- * @return int
+ * @return int|null
  */
-function br22WidenReturn(): int
+function br22WidenReturn(): ?int
 {
     return 1;
 }
@@ -135,11 +122,11 @@ function br22WidenReturn(): int
 /**
  * A return type changes.
  *
- * @return int
+ * @return string
  */
-function br22RetypeReturn(): int
+function br22RetypeReturn(): string
 {
-    return 1;
+    return 'a';
 }
 
 /**
@@ -149,7 +136,7 @@ function br22RetypeReturn(): int
  *
  * @return void
  */
-function br22ByRef(array $a): void
+function br22ByRef(array &$a): void
 {
 }
 
@@ -170,6 +157,13 @@ interface NbContract22
 /** An interface that will gain a method. */
 interface BrContract22
 {
+    /**
+     * New method.
+     *
+     * @return int
+     */
+    public function two(): int;
+
     /**
      * Existing method.
      *
@@ -226,7 +220,7 @@ class OtherParent22
 }
 
 /** Breaking subject whose interface is dropped. */
-class DropsIface22 implements \Countable
+class DropsIface22
 {
     /**
      * Counts.
@@ -240,14 +234,13 @@ class DropsIface22 implements \Countable
 }
 
 /** Breaking subject whose parent is changed. */
-class ChangesParent22 extends Parent22
+class ChangesParent22 extends OtherParent22
 {
 }
 
 /** Breaking subject that stops using a trait. */
 class DropsTrait22
 {
-    use BrTrait22;
 }
 
 /** A class that gains a trait. */
@@ -284,7 +277,7 @@ final class WasFinal22
 }
 
 /** A class that becomes final. */
-class BecomesFinal22
+final class BecomesFinal22
 {
     /**
      * Runs.
@@ -295,11 +288,6 @@ class BecomesFinal22
     {
         return 1;
     }
-}
-
-/** A class that is removed. */
-class RemovedClass22
-{
 }
 
 /** An abstract class whose abstract method becomes concrete. */
@@ -322,6 +310,13 @@ abstract class GainsAbstract22
      * @return int
      */
     abstract public function stays(): int;
+
+    /**
+     * New abstract method.
+     *
+     * @return int
+     */
+    abstract public function newAbs(): int;
 }
 
 /** An enum that loses a case. */
@@ -330,8 +325,6 @@ enum BrEnum22
     /** Stays. */
     case A;
 
-    /** Goes. */
-    case B;
 }
 
 /** An enum that gains a case. */
@@ -442,40 +435,24 @@ class NbSubject22
 /** A class with members that change in breaking ways. */
 class BrSubject22
 {
-    /** A constant that is removed. */
-    public const GONE = 1;
-
     /** A constant that stays. */
     public const STAYS = 2;
 
-    /** A property that is removed. */
-    public int $gone = 0;
-
     /** A property whose type changes. */
-    public int $retyped = 0;
+    public string $retyped = 'a';
 
     /** A property that is made protected. */
-    public int $hidden = 0;
+    protected int $hidden = 0;
 
     /** A property that stays. */
     public int $stays = 0;
-
-    /**
-     * A method that is removed.
-     *
-     * @return int
-     */
-    public function removed(): int
-    {
-        return 1;
-    }
 
     /**
      * A method that becomes protected.
      *
      * @return int
      */
-    public function hiddenM(): int
+    protected function hiddenM(): int
     {
         return 1;
     }
@@ -484,10 +461,11 @@ class BrSubject22
      * A method that gains a required parameter.
      *
      * @param int $a The value.
+     * @param int $b The extra value.
      *
      * @return int
      */
-    public function addRequired(int $a): int
+    public function addRequired(int $a, int $b): int
     {
         return $a;
     }
@@ -497,7 +475,7 @@ class BrSubject22
      *
      * @return int
      */
-    public function finalized(): int
+    final public function finalized(): int
     {
         return 1;
     }
@@ -507,7 +485,7 @@ class BrSubject22
      *
      * @return int
      */
-    public static function staticToInstance(): int
+    public function staticToInstance(): int
     {
         return 1;
     }
@@ -515,11 +493,11 @@ class BrSubject22
     /**
      * A parameter type is narrowed.
      *
-     * @param int|string $a The value.
+     * @param int $a The value.
      *
      * @return int
      */
-    public function narrowParam(int|string $a): int
+    public function narrowParam(int $a): int
     {
         return 1;
     }
@@ -527,24 +505,23 @@ class BrSubject22
     /**
      * A return type changes.
      *
-     * @return int
+     * @return string
      */
-    public function retypeReturn(): int
+    public function retypeReturn(): string
     {
-        return 1;
+        return 'a';
     }
 
     /**
      * A parameter is dropped.
      *
      * @param int $a The value.
-     * @param int $b The other value.
      *
      * @return int
      */
-    public function dropParam(int $a, int $b): int
+    public function dropParam(int $a): int
     {
-        return $a + $b;
+        return $a;
     }
 }
 
@@ -555,8 +532,9 @@ class BrCtor22
      * Constructs.
      *
      * @param int $a The value.
+     * @param int $b The extra value.
      */
-    public function __construct(int $a)
+    public function __construct(int $a, int $b)
     {
     }
 }
