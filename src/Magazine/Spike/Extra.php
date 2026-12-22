@@ -8,6 +8,9 @@ interface Contract
     /** A constant whose value changes. */
     public const LEVEL = 1;
 
+    /** A constant that is new. */
+    public const LEVEL2 = 2;
+
     /**
      * A method whose parameter type changes.
      *
@@ -72,7 +75,7 @@ class Extra
      *
      * @return void
      */
-    public function nullableDefault(string $name = null): void
+    public function nullableDefault(?string $name = null): void
     {
     }
 
@@ -94,7 +97,7 @@ class Extra
      *
      * @return void
      */
-    public function gainsVariadic(string $a): void
+    public function gainsVariadic(string $a, string ...$rest): void
     {
     }
 
@@ -202,7 +205,7 @@ class UsesSortable
 }
 
 /** A final class that gains a method (not breaking). */
-final class Sealed
+class Sealed
 {
 }
 
@@ -233,7 +236,7 @@ class LocalChild extends LocalParent
 class Plain
 {
     /**
-     * Some method.
+     * Some method, now described at more length.
      *
      * @return void
      */

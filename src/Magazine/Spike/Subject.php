@@ -47,10 +47,10 @@ class Subject
     public int $instanceToStaticProp = 0;
 
     /** @var int A property that loses readonly. */
-    public readonly int $mutableProp;
+    public int $mutableProp;
 
     /** @var int A protected property that becomes public. */
-    protected int $exposedProp = 0;
+    public int $exposedProp = 0;
 
     /**
      * Builds it.
@@ -112,7 +112,7 @@ class Subject
      *
      * @return void
      */
-    protected function exposedMethod(): void
+    public function exposedMethod(): void
     {
     }
 
@@ -148,7 +148,7 @@ class Subject
      *
      * @return void
      */
-    final public function unfinalizedMethod(): void
+    public function unfinalizedMethod(): void
     {
     }
 
@@ -243,7 +243,7 @@ class Subject
      *
      * @return void
      */
-    public function addedOptionalParam(): void
+    public function addedOptionalParam(int $x = 0): void
     {
     }
 
@@ -252,6 +252,17 @@ class Subject
      *
      * @return void
      */
+    public function newCMethod(): int
+    {
+        return 1;
+    }
+
+    /** A constant that is new. */
+    public const NEW_C_CONST = 9;
+
+    /** @var int A property that is new. */
+    public int $newCProp = 0;
+
     public function docOnlyMethod(): void
     {
     }

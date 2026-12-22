@@ -212,7 +212,7 @@ function docOnlyFn(): void
  *
  * @return int
  */
-function addedOptionalFn(int $a): int
+function addedOptionalFn(int $a, int $b = 0): int
 {
     return $a;
 }
@@ -225,7 +225,7 @@ function addedOptionalFn(int $a): int
  *
  * @return int
  */
-function requiredToOptionalFn(int $a, int $b): int
+function requiredToOptionalFn(int $a, int $b = 0): int
 {
     return $a + $b;
 }
@@ -237,7 +237,7 @@ function requiredToOptionalFn(int $a, int $b): int
  *
  * @return void
  */
-function widenedParamFn(int $a): void
+function widenedParamFn(int|string $a): void
 {
 }
 
@@ -248,7 +248,7 @@ function widenedParamFn(int $a): void
  *
  * @return void
  */
-function nullableParamWidenFn(int $a): void
+function nullableParamWidenFn(?int $a): void
 {
 }
 
@@ -257,7 +257,7 @@ function nullableParamWidenFn(int $a): void
  *
  * @return int|null
  */
-function narrowedReturnFn(): ?int
+function narrowedReturnFn(): int
 {
     return null;
 }
@@ -269,4 +269,14 @@ function narrowedReturnFn(): ?int
  */
 function deprecatedFn(): void
 {
+}
+
+/**
+ * A function that is new.
+ *
+ * @return int
+ */
+function newCFn(): int
+{
+    return 1;
 }
