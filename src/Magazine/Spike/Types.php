@@ -247,9 +247,9 @@ class Promoted
     /**
      * Builds it.
      *
-     * @param int $id The identifier.
+     * @param string $id The identifier.
      */
-    public function __construct(public int $id)
+    public function __construct(public string $id)
     {
     }
 }
