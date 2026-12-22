@@ -8,14 +8,74 @@ const NB22_STAYS = 1;
 /** A constant that goes. */
 const BR22_GONE = 2;
 
+/** A new constant. */
+const NB22_NEW = 3;
+
+/**
+ * A new function.
+ *
+ * @return int
+ */
+function nb22New(): int
+{
+    return 1;
+}
+
+/** A new class. */
+class NewClass22
+{
+    /**
+     * Runs.
+     *
+     * @return int
+     */
+    public function run(): int
+    {
+        return 1;
+    }
+}
+
+/** A new interface. */
+interface NewIface22
+{
+    /**
+     * Runs.
+     *
+     * @return int
+     */
+    public function run(): int;
+}
+
+/** A new trait. */
+trait NewTrait22
+{
+    /**
+     * Runs.
+     *
+     * @return int
+     */
+    public function run(): int
+    {
+        return 1;
+    }
+}
+
+/** A new enum. */
+enum NewEnum22
+{
+    /** The case. */
+    case A;
+}
+
 /**
  * Gains an optional parameter.
  *
  * @param int $a The value.
+ * @param int $b The extra value.
  *
  * @return int
  */
-function nb22Opt(int $a): int
+function nb22Opt(int $a, int $b = 0): int
 {
     return $a;
 }
@@ -28,7 +88,7 @@ function nb22Opt(int $a): int
  *
  * @return int
  */
-function nb22ReqToOpt(int $a, int $b): int
+function nb22ReqToOpt(int $a, int $b = 0): int
 {
     return $a + $b;
 }
@@ -36,11 +96,11 @@ function nb22ReqToOpt(int $a, int $b): int
 /**
  * A parameter type is widened.
  *
- * @param int $a The value.
+ * @param int|string $a The value.
  *
  * @return int
  */
-function nb22Widen(int $a): int
+function nb22Widen(int|string $a): int
 {
     return $a;
 }
@@ -48,9 +108,9 @@ function nb22Widen(int $a): int
 /**
  * A return type is narrowed.
  *
- * @return int|string
+ * @return int
  */
-function nb22Narrow(): int|string
+function nb22Narrow(): int
 {
     return 1;
 }
@@ -62,11 +122,11 @@ function nb22Narrow(): int|string
  */
 function nb22Body(): int
 {
-    return 1;
+    return 2;
 }
 
 /**
- * Old description.
+ * New description.
  *
  * @return int
  */
@@ -158,6 +218,9 @@ interface NbContract22
 {
     /** A constant. */
     public const A = 1;
+
+    /** A new constant. */
+    public const B = 2;
 
     /**
      * Existing method.
@@ -253,10 +316,11 @@ class DropsTrait22
 /** A class that gains a trait. */
 class GainsTrait22
 {
+    use NbTrait22;
 }
 
 /** A class that gains an interface. */
-class GainsIface22
+class GainsIface22 implements \Countable
 {
     /**
      * Counts.
@@ -270,7 +334,7 @@ class GainsIface22
 }
 
 /** A class that becomes non-final. */
-final class WasFinal22
+class WasFinal22
 {
     /**
      * Runs.
@@ -310,7 +374,10 @@ abstract class WasAbstract22
      *
      * @return int
      */
-    abstract public function made(): int;
+    public function made(): int
+    {
+        return 1;
+    }
 }
 
 /** An abstract class that gains an abstract method. */
@@ -339,6 +406,9 @@ enum NbEnum22
 {
     /** Stays. */
     case A;
+
+    /** Added. */
+    case B;
 }
 
 /** A class with members that change without breaking. */
@@ -347,23 +417,30 @@ class NbSubject22
     /** Stays. */
     public const STAYS = 1;
 
+    /** Added. */
+    public const ADDED = 2;
+
     /** A property that stays. */
     public int $stays = 0;
 
+    /** Added. */
+    public int $addedProp = 0;
+
     /** A property that was protected. */
-    protected int $widened = 0;
+    public int $widened = 0;
 
     /** A property that was readonly. */
-    public readonly int $mutable;
+    public int $mutable = 0;
 
     /**
      * Gains an optional parameter.
      *
      * @param int $a The value.
+     * @param int $b The extra value.
      *
      * @return int
      */
-    public function optMethod(int $a): int
+    public function optMethod(int $a, int $b = 0): int
     {
         return $a;
     }
@@ -373,7 +450,7 @@ class NbSubject22
      *
      * @return int
      */
-    protected function widenedMethod(): int
+    public function widenedMethod(): int
     {
         return 1;
     }
@@ -381,9 +458,9 @@ class NbSubject22
     /**
      * The return type is narrowed.
      *
-     * @return int|null
+     * @return int
      */
-    public function narrowReturn(): ?int
+    public function narrowReturn(): int
     {
         return 1;
     }
@@ -395,11 +472,11 @@ class NbSubject22
      */
     public function bodyMethod(): int
     {
-        return 1;
+        return 2;
     }
 
     /**
-     * Old description.
+     * New description.
      *
      * @return int
      */
@@ -413,7 +490,17 @@ class NbSubject22
      *
      * @return int
      */
-    private function hiddenOld(): int
+    private function hiddenNew(): int
+    {
+        return 1;
+    }
+
+    /**
+     * Second.
+     *
+     * @return int
+     */
+    public function orderSecond(): int
     {
         return 1;
     }
@@ -429,11 +516,21 @@ class NbSubject22
     }
 
     /**
-     * Second.
+     * Added.
      *
      * @return int
      */
-    public function orderSecond(): int
+    public function addedMethod(): int
+    {
+        return 1;
+    }
+
+    /**
+     * Added static.
+     *
+     * @return int
+     */
+    public static function addedStatic(): int
     {
         return 1;
     }
@@ -568,8 +665,9 @@ final class NbCtor22
      * Constructs.
      *
      * @param int $a The value.
+     * @param int $b The extra value.
      */
-    public function __construct(int $a)
+    public function __construct(int $a, int $b = 0)
     {
     }
 }
