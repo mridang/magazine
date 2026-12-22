@@ -219,33 +219,37 @@ abstract class NbAbstractGone
 /** A class with members that change compatibly. */
 class NbSubject
 {
-    /** A constant whose docs change. */
+    /** A constant whose docs now say more. */
     public const DOCUMENTED = 1;
 
     /** A constant that stays. */
     public const STAYS = 2;
 
+    /** A constant that is new. */
+    public const ADDED = 3;
+
     /** @var int A property that becomes public. */
-    protected int $widened = 0;
+    public int $widened = 0;
 
     /** @var int A property whose readonly is dropped. */
-    public readonly int $frozen;
+    public int $frozen;
 
     /** @var int A property that stays. */
     public int $stays = 0;
 
-    /** @var int A private property that is removed. */
-    private int $hidden = 0;
+    /** @var int A property that is new. */
+    public int $added = 0;
 
     /** A private constant that changes. */
-    private const SECRET = 1;
+    private const SECRET = 2;
 
     /**
      * A constructor that gains an optional parameter.
      *
      * @param int $frozen The value.
+     * @param int $extra An extra value.
      */
-    public function __construct(int $frozen = 0)
+    public function __construct(int $frozen = 0, int $extra = 0)
     {
         $this->frozen = $frozen;
     }
@@ -254,10 +258,11 @@ class NbSubject
      * Gains an optional parameter.
      *
      * @param int $a The value.
+     * @param int $b An extra value.
      *
      * @return int
      */
-    public function optMethod(int $a): int
+    public function optMethod(int $a, int $b = 0): int
     {
         return $a;
     }
@@ -267,7 +272,7 @@ class NbSubject
      *
      * @return int
      */
-    protected function widenedMethod(): int
+    public function widenedMethod(): int
     {
         return 1;
     }
@@ -277,7 +282,7 @@ class NbSubject
      *
      * @return int
      */
-    final public function finalGone(): int
+    public function finalGone(): int
     {
         return 1;
     }
@@ -285,11 +290,11 @@ class NbSubject
     /**
      * Parameter type widened.
      *
-     * @param int $a The value.
+     * @param int|string $a The value.
      *
      * @return int
      */
-    public function widenParam(int $a): int
+    public function widenParam(int|string $a): int
     {
         return $a;
     }
@@ -297,29 +302,29 @@ class NbSubject
     /**
      * Return narrowed.
      *
-     * @return int|null
+     * @return int
      */
-    public function narrowReturn(): ?int
+    public function narrowReturn(): int
     {
         return 1;
     }
 
     /**
-     * Docs change only.
+     * A method that is new.
+     *
+     * @return int
+     */
+    public static function addedStatic(): int
+    {
+        return 1;
+    }
+
+    /**
+     * Docs change only, with a longer description now.
      *
      * @return int
      */
     public function docMethod(): int
-    {
-        return 1;
-    }
-
-    /**
-     * Declared first and moved down.
-     *
-     * @return int
-     */
-    public function orderFirst(): int
     {
         return 1;
     }
@@ -335,11 +340,21 @@ class NbSubject
     }
 
     /**
+     * Declared first and moved down.
+     *
+     * @return int
+     */
+    public function orderFirst(): int
+    {
+        return 1;
+    }
+
+    /**
      * A private method that is renamed.
      *
      * @return int
      */
-    private function hiddenOld(): int
+    private function hiddenNew(): int
     {
         return 1;
     }
@@ -352,6 +367,8 @@ enum NbEnum: string
     case A = 'a';
     /** Stays. */
     case B = 'b';
+    /** New. */
+    case C = 'c';
 }
 
 /** An enum that gains a method and a constant. */
@@ -361,6 +378,41 @@ enum NbEnumTwo
     case One;
     /** Stays. */
     case Two;
+
+    /** New constant. */
+    public const DEFAULT = self::One;
+
+    /**
+     * New method.
+     *
+     * @return string
+     */
+    public function label(): string
+    {
+        return $this->name;
+    }
+}
+
+/** A class that is new. */
+class NbNewClass
+{
+}
+
+/** An interface that is new. */
+interface NbNewInterface
+{
+}
+
+/** A trait that is new. */
+trait NbNewTrait
+{
+}
+
+/** An enum that is new. */
+enum NbNewEnum
+{
+    /** Only case. */
+    case Only;
 }
 
 // ---- incompatible changes -------------------------------------------------
