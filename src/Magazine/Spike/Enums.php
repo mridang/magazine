@@ -43,7 +43,7 @@ enum Suit: string
 }
 
 /** An enum whose backing type changes. */
-enum Level: string
+enum Level: int
 {
     /** Low. */
     case Low = '1';
@@ -56,6 +56,4 @@ enum Mode
 {
     /** On. */
     case On;
-    /** Off. */
-    case Off;
 }

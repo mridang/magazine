@@ -58,7 +58,7 @@ function addedParamFn(int $a): int
  *
  * @return int
  */
-function removedParamFn(int $a, int $b): int
+function removedParamFn(int $a): int
 {
     return $a + $b;
 }
@@ -71,7 +71,7 @@ function removedParamFn(int $a, int $b): int
  *
  * @return void
  */
-function reorderedParamFn(int $a, string $b): void
+function reorderedParamFn(string $b, int $a): void
 {
 }
 
@@ -118,7 +118,7 @@ function defaultChangedFn(int $a = 1): int
  *
  * @return int
  */
-function variadicRemovedFn(int ...$nums): int
+function variadicRemovedFn(int $nums): int
 {
     return count($nums);
 }
@@ -139,7 +139,7 @@ function byRefRemovedFn(array &$arr): void
  *
  * @return int
  */
-function retypedReturnFn(): int
+function retypedReturnFn(): string
 {
     return 1;
 }
