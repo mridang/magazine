@@ -296,6 +296,11 @@ class NB10
 /** Parent class that loses a method to its child. */
 class BA1P
 {
+}
+
+/** Child class that gains the method. */
+class BA1C extends BA1P
+{
     /**
      * Moved down.
      *
@@ -305,11 +310,6 @@ class BA1P
     {
         return 1;
     }
-}
-
-/** Child class that gains the method. */
-class BA1C extends BA1P
-{
 }
 
 
@@ -325,7 +325,7 @@ interface BA2M
 }
 
 /** Interface that stops extending another. */
-interface BA2 extends BA2M
+interface BA2
 {
 }
 
@@ -334,7 +334,7 @@ interface BA2 extends BA2M
 enum BA3: string
 {
     /** The case. */
-    case A = 'a';
+    case A = 'x';
 }
 
 
@@ -342,7 +342,7 @@ enum BA3: string
 class BA4
 {
     /** The maximum. */
-    public const MAX = 10;
+    public const MAX = 20;
 }
 
 
@@ -350,7 +350,7 @@ class BA4
 class BA5
 {
     /** The counter. */
-    public int $counter = 0;
+    public static int $counter = 0;
 }
 
 
@@ -365,7 +365,7 @@ class BA6
      *
      * @return int
      */
-    public static function make(int $a, int $b = 0): int
+    public static function make(int $a, int $b): int
     {
         return $a + $b;
     }
@@ -378,9 +378,9 @@ class BA7
     /**
      * Finds it.
      *
-     * @return int
+     * @return int|null
      */
-    public function find(): int
+    public function find(): ?int
     {
         return 1;
     }
