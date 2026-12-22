@@ -12,12 +12,25 @@ abstract class NA1
      * @return int
      */
     abstract public function stay(): int;
+
+    /**
+     * Gained.
+     *
+     * @return int
+     */
+    public function gained(): int
+    {
+        return 1;
+    }
 }
 
 
 /** Interface that gains a constant. */
 interface NA2
 {
+    /** The limit. */
+    public const LIMIT = 1;
+
     /**
      * One.
      *
@@ -32,6 +45,9 @@ class NA3
 {
     /** Stays. */
     public int $stays = 0;
+
+    /** Gained. */
+    public static int $count = 0;
 }
 
 
@@ -42,8 +58,9 @@ class NA4
      * Builds it.
      *
      * @param int $a The first value.
+     * @param int $b The second value.
      */
-    public function __construct(int $a)
+    public function __construct(int $a, int $b = 0)
     {
     }
 }
@@ -52,17 +69,15 @@ class NA4
 /** Class that moves to constructor promotion. */
 class NA5
 {
-    /** The value. */
-    public int $x;
-
     /**
      * Builds it.
      *
      * @param int $x The value.
      */
-    public function __construct(int $x)
-    {
-        $this->x = $x;
+    public function __construct(
+        /** The value. */
+        public int $x
+    ) {
     }
 }
 
@@ -73,6 +88,8 @@ class NA6
     /**
      * Old way.
      *
+     * @deprecated Use something else.
+     *
      * @return int
      */
     public function old(): int
@@ -82,11 +99,21 @@ class NA6
 }
 
 
-/** Class whose documentation gains tags. */
+/**
+ * Class whose documentation gains tags.
+ *
+ * @since 1.2.0
+ *
+ * @see NA6
+ */
 class NA7
 {
     /**
-     * Documented method.
+     * Documented method, now with more words.
+     *
+     * @since 1.2.0
+     *
+     * @link https://example.com/docs
      *
      * @return int
      */
@@ -103,7 +130,7 @@ interface NA8Marker
 }
 
 /** Enum that gains an interface. */
-enum NA8
+enum NA8 implements NA8Marker
 {
     /** Only case. */
     case Only;
@@ -113,14 +140,30 @@ enum NA8
 /** Backed enum that gains a method and a constant. */
 enum NA9: string
 {
+    /** The default case. */
+    public const DEFAULT = self::A;
+
     /** First. */
     case A = 'a';
+
+    /**
+     * Gained label.
+     *
+     * @return string
+     */
+    public function label(): string
+    {
+        return $this->value;
+    }
 }
 
 
 /** Trait that gains a method and a property. */
 trait NA10
 {
+    /** Gained property. */
+    public int $p = 0;
+
     /**
      * Stays.
      *
@@ -130,16 +173,21 @@ trait NA10
     {
         return 1;
     }
+
+    /**
+     * Gained.
+     *
+     * @return int
+     */
+    public function b(): int
+    {
+        return 2;
+    }
 }
 
 
 /** Parent class that gains a method moved up from its child. */
 class NA11P
-{
-}
-
-/** Child class that loses a method to its parent. */
-class NA11C extends NA11P
 {
     /**
      * Moved up.
@@ -150,6 +198,11 @@ class NA11C extends NA11P
     {
         return 1;
     }
+}
+
+/** Child class that loses a method to its parent. */
+class NA11C extends NA11P
+{
 }
 
 
