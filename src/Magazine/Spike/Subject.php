@@ -14,10 +14,10 @@ class Subject
     public const CHANGED_CLASS_CONST = 80;
 
     /** A constant that becomes private. */
-    public const HIDDEN_CLASS_CONST = 2;
+    private const HIDDEN_CLASS_CONST = 2;
 
     /** A constant that becomes final. */
-    public const FINAL_CLASS_CONST = 3;
+    final public const FINAL_CLASS_CONST = 3;
 
     /** A property that is removed. */
     public $removedProp;
@@ -29,22 +29,22 @@ class Subject
     public int $retypedProp = 0;
 
     /** @var int A property that becomes protected. */
-    public int $hiddenProp = 0;
+    protected int $hiddenProp = 0;
 
     /** @var int A property that becomes private. */
-    public int $privatizedProp = 0;
+    private int $privatizedProp = 0;
 
     /** @var int A property whose default changes. */
     public int $defaultProp = 1;
 
     /** @var int A property that becomes readonly. */
-    public int $readonlyProp = 0;
+    public readonly int $readonlyProp;
 
     /** @var int A static property that becomes an instance property. */
-    public static int $staticToInstanceProp = 0;
+    public int $staticToInstanceProp = 0;
 
     /** @var int A property that becomes static. */
-    public int $instanceToStaticProp = 0;
+    public static int $instanceToStaticProp = 0;
 
     /** @var int A property that loses readonly. */
     public readonly int $mutableProp;
@@ -94,7 +94,7 @@ class Subject
      *
      * @return void
      */
-    public function hiddenMethod(): void
+    protected function hiddenMethod(): void
     {
     }
 
@@ -103,7 +103,7 @@ class Subject
      *
      * @return void
      */
-    protected function protectedToPrivateMethod(): void
+    private function protectedToPrivateMethod(): void
     {
     }
 
@@ -121,7 +121,7 @@ class Subject
      *
      * @return void
      */
-    public static function staticToInstanceMethod(): void
+    public function staticToInstanceMethod(): void
     {
     }
 
@@ -130,7 +130,7 @@ class Subject
      *
      * @return void
      */
-    public function instanceToStaticMethod(): void
+    public static function instanceToStaticMethod(): void
     {
     }
 
@@ -139,7 +139,7 @@ class Subject
      *
      * @return void
      */
-    public function finalizedMethod(): void
+    final public function finalizedMethod(): void
     {
     }
 

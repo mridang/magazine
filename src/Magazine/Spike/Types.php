@@ -34,7 +34,7 @@ trait RemovedTrait
 }
 
 /** A class made abstract. */
-class WasConcrete
+abstract class WasConcrete
 {
     /**
      * Does something.
@@ -47,7 +47,7 @@ class WasConcrete
 }
 
 /** A class made final. */
-class WasOpen
+final class WasOpen
 {
     /**
      * Does something.
@@ -211,6 +211,9 @@ abstract class GrowingAbstract
      * @return void
      */
     abstract public function stays(): void;
+
+    /** @return void */
+    abstract public function added(): void;
 }
 
 /** A class that becomes an interface. */
