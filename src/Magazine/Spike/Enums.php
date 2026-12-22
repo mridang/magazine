@@ -2,34 +2,13 @@
 
 namespace Magazine\Spike;
 
-/** An enum that is removed. */
-enum RemovedEnum
-{
-    /** First. */
-    case One;
-    /** Second. */
-    case Two;
-}
-
 /** An enum that loses a case, changes a value and gains a case. */
 enum Suit: string
 {
     /** Stays. */
     case Hearts = 'H';
-    /** Is removed. */
-    case Spades = 'S';
     /** Its value changes. */
     case Clubs = 'C';
-
-    /**
-     * Is removed.
-     *
-     * @return string
-     */
-    public function removedLabel(): string
-    {
-        return $this->value;
-    }
 
     /**
      * Stays.

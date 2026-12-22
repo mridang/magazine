@@ -2,27 +2,15 @@
 
 namespace Magazine\Spike;
 
-/** A constant that is removed. */
-const REMOVED_CONST = 1;
-
 /** A constant whose value changes. */
 const CHANGED_CONST = 80;
-
-/**
- * A function that is removed.
- *
- * @return void
- */
-function removedFn()
-{
-}
 
 /**
  * A function that is renamed.
  *
  * @return void
  */
-function oldFnName()
+function newFnName()
 {
 }
 

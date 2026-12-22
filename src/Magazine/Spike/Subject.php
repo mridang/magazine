@@ -7,9 +7,6 @@ namespace Magazine\Spike;
  */
 class Subject
 {
-    /** A constant that is removed. */
-    public const REMOVED_CLASS_CONST = 1;
-
     /** A constant whose value changes. */
     public const CHANGED_CLASS_CONST = 80;
 
@@ -18,12 +15,6 @@ class Subject
 
     /** A constant that becomes final. */
     public const FINAL_CLASS_CONST = 3;
-
-    /** A property that is removed. */
-    public $removedProp;
-
-    /** A static property that is removed. */
-    public static $removedStaticProp;
 
     /** @var int A property whose type changes. */
     public int $retypedProp = 0;
@@ -63,29 +54,11 @@ class Subject
     }
 
     /**
-     * A method that is removed.
-     *
-     * @return void
-     */
-    public function removedMethod(): void
-    {
-    }
-
-    /**
-     * A static method that is removed.
-     *
-     * @return void
-     */
-    public static function removedStaticMethod(): void
-    {
-    }
-
-    /**
      * A method that is renamed.
      *
      * @return void
      */
-    public function oldMethodName(): void
+    public function newMethodName(): void
     {
     }
 
