@@ -155,11 +155,11 @@ class Subject
     /**
      * The parameter type changes.
      *
-     * @param int $n The value.
+     * @param string $n The value.
      *
      * @return int
      */
-    public function retypedParam(int $n): int
+    public function retypedParam(string $n): int
     {
         return $n;
     }
@@ -189,9 +189,9 @@ class Subject
     /**
      * The return type changes.
      *
-     * @return int
+     * @return string
      */
-    public function retypedReturn(): int
+    public function retypedReturn(): string
     {
         return 1;
     }

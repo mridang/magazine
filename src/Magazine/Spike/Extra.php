@@ -20,9 +20,9 @@ interface Contract
     /**
      * A method whose return type changes.
      *
-     * @return int
+     * @return string
      */
-    public function produce(): int;
+    public function produce(): string;
 }
 
 /** A class implementing an interface that it will stop implementing via an enum. */
@@ -164,11 +164,11 @@ class Extra
     /**
      * Intersection parameter.
      *
-     * @param \Countable&\Traversable $a The value.
+     * @param \Countable $a The value.
      *
      * @return void
      */
-    public function intersect(\Countable&\Traversable $a): void
+    public function intersect(\Countable $a): void
     {
     }
 }

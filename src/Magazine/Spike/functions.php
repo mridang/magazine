@@ -137,9 +137,9 @@ function byRefRemovedFn(array &$arr): void
 /**
  * The return type changes.
  *
- * @return int
+ * @return string
  */
-function retypedReturnFn(): int
+function retypedReturnFn(): string
 {
     return 1;
 }
