@@ -58,4 +58,6 @@ enum Mode
     case On;
     /** Off. */
     case Off;
+    /** Auto. */
+    case Auto;
 }

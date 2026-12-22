@@ -197,7 +197,7 @@ function throwsAddedFn(): void
 }
 
 /**
- * Only the doc comment changes.
+ * Only the doc comment changes, now with more words.
  *
  * @return void
  */
@@ -212,7 +212,7 @@ function docOnlyFn(): void
  *
  * @return int
  */
-function addedOptionalFn(int $a): int
+function addedOptionalFn(int $a, int $b = 0): int
 {
     return $a;
 }
@@ -225,7 +225,7 @@ function addedOptionalFn(int $a): int
  *
  * @return int
  */
-function requiredToOptionalFn(int $a, int $b): int
+function requiredToOptionalFn(int $a, int $b = 0): int
 {
     return $a + $b;
 }
@@ -233,31 +233,31 @@ function requiredToOptionalFn(int $a, int $b): int
 /**
  * A parameter type is widened.
  *
- * @param int $a The value.
+ * @param int|string $a The value.
  *
  * @return void
  */
-function widenedParamFn(int $a): void
+function widenedParamFn(int|string $a): void
 {
 }
 
 /**
  * A parameter becomes nullable.
  *
- * @param int $a The value.
+ * @param int|null $a The value.
  *
  * @return void
  */
-function nullableParamWidenFn(int $a): void
+function nullableParamWidenFn(?int $a): void
 {
 }
 
 /**
  * The return type is narrowed.
  *
- * @return int|null
+ * @return int
  */
-function narrowedReturnFn(): ?int
+function narrowedReturnFn(): int
 {
     return null;
 }
@@ -266,7 +266,18 @@ function narrowedReturnFn(): ?int
  * Gets deprecated.
  *
  * @return void
+ *
+ * @deprecated Use something else.
  */
 function deprecatedFn(): void
+{
+}
+
+/**
+ * A new function.
+ *
+ * @return void
+ */
+function newlyAddedFn(): void
 {
 }

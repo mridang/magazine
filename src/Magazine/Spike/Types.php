@@ -236,7 +236,11 @@ class WithConstructor
     }
 }
 
-/** A class that gets deprecated. */
+/**
+ * A class that gets deprecated.
+ *
+ * @deprecated Use another.
+ */
 class WillBeDeprecated
 {
 }
@@ -260,21 +264,31 @@ class SpikeException extends \RuntimeException
 }
 
 /** A class that gains an interface and a trait. */
-class GainsInterface
+class GainsInterface implements IfaceA
 {
+    /** @return void */
+    public function a(): void
+    {
+    }
+
 }
 
-/** A class whose doc comment changes. */
+/** A class whose doc comment changes, with more words. */
 class DocOnlyClass
 {
 }
 
 /** A final class that becomes open. */
-final class WasFinal
+class WasFinal
 {
 }
 
 /** An abstract class that becomes concrete. */
-abstract class WasAbstract
+class WasAbstract
+{
+}
+
+/** A new class. */
+class NewlyAddedClass
 {
 }
