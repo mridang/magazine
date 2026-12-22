@@ -58,4 +58,7 @@ enum Mode
     case On;
     /** Off. */
     case Off;
+
+    /** Dim. */
+    case Dim;
 }

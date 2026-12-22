@@ -270,11 +270,33 @@ class DocOnlyClass
 }
 
 /** A final class that becomes open. */
-final class WasFinal
+class WasFinal
 {
 }
 
 /** An abstract class that becomes concrete. */
-abstract class WasAbstract
+class WasAbstract
 {
+}
+
+/** A class that is new. */
+class NbcClass
+{
+}
+
+/** An interface that is new. */
+interface NbcInterface
+{
+}
+
+/** A trait that is new. */
+trait NbcTrait
+{
+}
+
+/** An enum that is new. */
+enum NbcEnum
+{
+    /** Only. */
+    case Only;
 }
