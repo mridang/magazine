@@ -8,10 +8,11 @@ namespace Magazine\Spike;
  * Gains an optional parameter.
  *
  * @param int $a The value.
+ * @param int $b An extra value.
  *
  * @return int
  */
-function nbOptFn(int $a): int
+function nbOptFn(int $a, int $b = 0): int
 {
     return $a;
 }
@@ -24,7 +25,7 @@ function nbOptFn(int $a): int
  *
  * @return int
  */
-function nbDefaultFn(int $a, int $b): int
+function nbDefaultFn(int $a, int $b = 5): int
 {
     return $a;
 }
@@ -32,11 +33,11 @@ function nbDefaultFn(int $a, int $b): int
 /**
  * Parameter widened to a union.
  *
- * @param int $a The value.
+ * @param int|string $a The value.
  *
  * @return int
  */
-function nbWidenFn(int $a): int
+function nbWidenFn(int|string $a): int
 {
     return $a;
 }
@@ -44,11 +45,11 @@ function nbWidenFn(int $a): int
 /**
  * Parameter becomes nullable.
  *
- * @param int $a The value.
+ * @param int|null $a The value.
  *
  * @return int
  */
-function nbNullableFn(int $a): int
+function nbNullableFn(?int $a): int
 {
     return $a;
 }
@@ -56,9 +57,9 @@ function nbNullableFn(int $a): int
 /**
  * Return narrowed from nullable to plain.
  *
- * @return int|null
+ * @return int
  */
-function nbNarrowFn(): ?int
+function nbNarrowFn(): int
 {
     return 1;
 }
@@ -68,7 +69,7 @@ function nbNarrowFn(): ?int
  *
  * @return int
  */
-function nbNativeReturnFn()
+function nbNativeReturnFn(): int
 {
     return 1;
 }
@@ -77,16 +78,17 @@ function nbNativeReturnFn()
  * Gains a variadic parameter.
  *
  * @param int $a The value.
+ * @param int ...$rest More values.
  *
  * @return int
  */
-function nbVariadicFn(int $a): int
+function nbVariadicFn(int $a, int ...$rest): int
 {
     return $a;
 }
 
 /**
- * Old text.
+ * New text, reworded and longer.
  *
  * @return int
  */
@@ -102,7 +104,17 @@ function nbDocFn(): int
  */
 function nbBodyFn(): int
 {
-    return 1;
+    return 1 + 1;
+}
+
+/**
+ * Declared second and moved above the previous function.
+ *
+ * @return int
+ */
+function nbOrderSecond(): int
+{
+    return 2;
 }
 
 /**
@@ -116,19 +128,26 @@ function nbOrderFirst(): int
 }
 
 /**
- * Declared second and moved above the previous function.
+ * A function that is new.
  *
  * @return int
  */
-function nbOrderSecond(): int
+function nbNewFn(): int
 {
-    return 2;
+    return 1;
 }
 
-/** A constant that stays. */
+/** A constant that is new. */
+const NB_NEW = 3;
+
+/**
+ * A constant that stays and is deprecated.
+ *
+ * @deprecated Use NB_NEW.
+ */
 const NB_STAYS = 1;
 
-/** Old constant docs. */
+/** New constant docs. */
 const NB_DOC_CONST = 2;
 
 /** An interface that gains a constant. */
@@ -136,6 +155,9 @@ interface NbContract
 {
     /** Stays. */
     public const A = 1;
+
+    /** New. */
+    public const B = 2;
 
     /**
      * Stays.
@@ -157,6 +179,16 @@ trait NbTrait
     {
         return 1;
     }
+
+    /**
+     * New.
+     *
+     * @return int
+     */
+    public function traitTwo(): int
+    {
+        return 2;
+    }
 }
 
 /** A parent for the extends test. */
@@ -174,22 +206,32 @@ class NbParent
 }
 
 /** A class that gains a parent. */
-class NbGainsParent
+class NbGainsParent extends NbParent
 {
 }
 
 /** A class that gains an implemented interface. */
-class NbGainsInterface
+class NbGainsInterface implements \Countable
 {
+    /**
+     * Counts.
+     *
+     * @return int
+     */
+    public function count(): int
+    {
+        return 0;
+    }
 }
 
 /** A class that gains a used trait. */
 class NbGainsTrait
 {
+    use NbTrait;
 }
 
 /** A final class that stops being final. */
-final class NbFinalGone
+class NbFinalGone
 {
     /**
      * Stays.
@@ -203,7 +245,7 @@ final class NbFinalGone
 }
 
 /** An abstract class that stops being abstract. */
-abstract class NbAbstractGone
+class NbAbstractGone
 {
     /**
      * Stays.
