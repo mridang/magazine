@@ -22,7 +22,7 @@ interface Contract
      *
      * @return int
      */
-    public function produce(): int;
+    public function produce(): string;
 }
 
 /** A class implementing an interface that it will stop implementing via an enum. */
@@ -53,7 +53,7 @@ class Extra
     public static int $counter = 0;
 
     /** A constant that is a string and becomes an int. */
-    public const LABEL = 'a';
+    public const LABEL = 'b';
 
     /**
      * Returns self.
@@ -168,7 +168,7 @@ class Extra
      *
      * @return void
      */
-    public function intersect(\Countable&\Traversable $a): void
+    public function intersect(\Countable $a): void
     {
     }
 }

@@ -14,14 +14,12 @@ class Subject
     public const CHANGED_CLASS_CONST = 80;
 
     /** A constant that becomes private. */
-    public const HIDDEN_CLASS_CONST = 2;
+    private const HIDDEN_CLASS_CONST = 2;
 
     /** A constant that becomes final. */
     public const FINAL_CLASS_CONST = 3;
 
     /** A property that is removed. */
-    public $removedProp;
-
     /** A static property that is removed. */
     public static $removedStaticProp;
 
@@ -29,10 +27,10 @@ class Subject
     public int $retypedProp = 0;
 
     /** @var int A property that becomes protected. */
-    public int $hiddenProp = 0;
+    protected int $hiddenProp = 0;
 
     /** @var int A property that becomes private. */
-    public int $privatizedProp = 0;
+    private int $privatizedProp = 0;
 
     /** @var int A property whose default changes. */
     public int $defaultProp = 1;
@@ -68,15 +66,6 @@ class Subject
      * @return void
      */
     public function removedMethod(): void
-    {
-    }
-
-    /**
-     * A static method that is removed.
-     *
-     * @return void
-     */
-    public static function removedStaticMethod(): void
     {
     }
 
@@ -139,7 +128,7 @@ class Subject
      *
      * @return void
      */
-    public function finalizedMethod(): void
+    final public function finalizedMethod(): void
     {
     }
 
@@ -159,7 +148,7 @@ class Subject
      *
      * @return int
      */
-    public function retypedParam(int $n): int
+    public function retypedParam(string $n): int
     {
         return $n;
     }
@@ -169,7 +158,7 @@ class Subject
      *
      * @return void
      */
-    public function addedParam(): void
+    public function addedParam(int $a): void
     {
     }
 
@@ -181,7 +170,7 @@ class Subject
      *
      * @return int
      */
-    public function removedParam(int $a, int $b): int
+    public function removedParam(int $a): int
     {
         return $a + $b;
     }
@@ -191,7 +180,7 @@ class Subject
      *
      * @return int
      */
-    public function retypedReturn(): int
+    public function retypedReturn(): string
     {
         return 1;
     }
@@ -203,7 +192,7 @@ class Subject
      *
      * @return void
      */
-    public function renamedParam(int $size): void
+    public function renamedParam(int $length): void
     {
     }
 
